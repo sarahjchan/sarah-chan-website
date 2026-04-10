@@ -19,9 +19,9 @@ function Navbar() {
 
   useEffect(() => {
     showButton();
+    window.addEventListener('resize', showButton);
+    return () => window.removeEventListener('resize', showButton);
   }, []);
-
-  window.addEventListener('resize', showButton);
 
   return (
     <>
@@ -50,10 +50,14 @@ function Navbar() {
               </Link>
             </li> */}
             <li>
-              <a href="#projects" class="nav-links">Projects</a>
+              <a href="#projects" className="nav-links" onClick={closeMobileMenu}>
+                Projects
+              </a>
             </li>
             <li className='nav-item'>
-              <a href="#contact-me" class="nav-links">Contact Me</a>
+              <a href="#contact-me" className="nav-links" onClick={closeMobileMenu}>
+                Contact Me
+              </a>
             </li>
 
             <li>

@@ -7,12 +7,12 @@ import Footer from '../Footer';
 
 function Home() {
   return (
-    <>
+    <main className="home-layout">
       <Welcome />
       <Projects />
       <Contact />
       <Footer />
-    </>
+    </main>
   );
 }
 

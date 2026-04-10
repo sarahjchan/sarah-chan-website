@@ -1,12 +1,35 @@
 .contact-container {
     display: flex;
     flex-direction: column;
-    width: 60%; /* Use the full screen width */
-    /* max-width: 1200px; Limit the overall content width */
+    width: 60%;
     margin: 0 auto;
     border-left: 30px;
     padding: 20px;
   }
+
+.page-section.page-section--contact {
+  animation: fade-in-up 0.55s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.08s both;
+}
+
+.page-section--contact > .header.section-heading {
+  margin-top: 0;
+  margin-bottom: var(--section-space-sm, 2.5rem);
+  scroll-margin-top: var(--scroll-padding-top, 4.5rem);
+}
+
+.page-section--contact > p {
+  margin-bottom: var(--section-space-md, 4rem);
+  max-width: 65ch;
+}
+
+.page-section--contact .section-heading--sub {
+  margin-top: 0;
+  margin-bottom: var(--section-space-sm, 2.5rem);
+}
+
+.page-section--contact .content {
+  margin-bottom: 0;
+}
 
   .image-grid-carousel {
     display: flex;
