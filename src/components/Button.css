@@ -21,7 +21,13 @@
     color: black;
     padding: 8px 20px;
     border: 1px solid var(--primary);
-    transition: all 0.3s ease-out;
+    transition: background-color 0.3s ease-out, color 0.3s ease-out, border-color 0.3s ease-out,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+
+  .btn--outline:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
   
   .btn--medium {

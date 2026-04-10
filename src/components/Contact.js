@@ -31,16 +31,16 @@ const Contact = () => {
 
     return (
 
-        <div className="container">
-            <section id="contact-me"></section>
-            <h1 className="header">CONTACT ME</h1>
+        <div className="container page-section page-section--contact">
+            <section id="contact-me" className="scroll-anchor" aria-hidden="true" />
+            <h1 className="header section-heading">CONTACT ME</h1>
             <p>Feel free to email me at {" "}
                 <a href="mailto:sjchan@umich.edu" target="_blank" rel="noopener noreferrer">sjchan@umich.edu</a> 
                 {" "} or connect with me on {" "}
                 <a href="https://www.linkedin.com/in/sarahjchan/" target="_blank" rel="noopener noreferrer">Linkedin</a> 
                 !
             </p>
-            <h1 className="header">OTHER FUN STUFF</h1>
+            <h1 className="header section-heading section-heading--sub">OTHER FUN STUFF</h1>
             <div className="content">
                 <div className="image-grid-carousel">
                     {/* <div style={{ maxWidth: "200px", margin: "10" }}> */}

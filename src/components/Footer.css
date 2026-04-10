@@ -1,12 +1,14 @@
 .footer-container {
-  display: flexbox;
+  display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: left;
-  margin: 0 auto;
+  align-items: flex-start;
+  margin: var(--section-space-md, 4rem) auto 0;
   border-left: 30px;
-  padding: 20px;
+  padding: var(--section-space-sm, 2.5rem) clamp(1rem, 4vw, 2.5rem) var(--section-space-md, 4rem);
   width: 90%;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  animation: fade-in-up 0.55s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.12s both;
 }
 
 .footer-email-form h2 {
@@ -16,6 +18,12 @@
 /* Social Icons */
 .social-icon-link {
   font-size: 24px;
+  transition: transform 0.22s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)), opacity 0.2s ease;
+}
+
+.social-icon-link:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
 }
 
 .social-media {

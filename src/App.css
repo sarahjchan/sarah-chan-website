@@ -1,3 +1,59 @@
+:root {
+  --navbar-height: 3.5rem;
+  --section-space-xs: 1.5rem;
+  --section-space-sm: 2.5rem;
+  --section-space-md: 4rem;
+  --section-space-lg: 5.5rem;
+  --section-space-xl: 7rem;
+  --scroll-padding-top: calc(var(--navbar-height) + 0.75rem);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes v-arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0) rotate(-45deg);
+  }
+  50% {
+    transform: translateX(-50%) translateY(10px) rotate(-45deg);
+  }
+}
+
+html {
+  scroll-padding-top: var(--scroll-padding-top);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,6 +65,32 @@
   color: black;
   color-scheme: light;
   scroll-behavior: smooth;
+}
+
+/* Single-page layout: clear gaps between hero, body, contact, and footer */
+.home-layout {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--navbar-height);
+}
+
+.home-layout .page-section--hero {
+  padding-bottom: var(--section-space-md);
+}
+
+.home-layout .page-section--projects {
+  padding-top: var(--section-space-sm);
+  padding-bottom: var(--section-space-lg);
+}
+
+.home-layout .page-section--contact {
+  padding-top: var(--section-space-md);
+  padding-bottom: var(--section-space-lg);
+}
+
+/* Hash links land below the navbar */
+.scroll-anchor {
+  scroll-margin-top: var(--scroll-padding-top);
 }
 
 .home,
@@ -44,4 +126,45 @@
   background-repeat: no-repeat;
   color: #fff;
   font-size: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav.navbar,
+  .fullscreen-title > h1,
+  .fullscreen-title .v-arrow,
+  .figures-row .project-figure,
+  .content.content--about,
+  .page-section.page-section--contact,
+  .footer-container {
+    animation: none !important;
+  }
+
+  .figure-media,
+  .about-photo {
+    transition: none !important;
+  }
+
+  .nav-links,
+  .social-icon-link,
+  .btn--outline {
+    transition: none !important;
+  }
+
+  .nav-links:hover,
+  .btn--outline:hover,
+  .social-icon-link:hover {
+    transform: none !important;
+  }
+
+  .figure-media:has(img:hover),
+  .figure-media img:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .about-photo:has(img:hover),
+  .about-photo img:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
 }
